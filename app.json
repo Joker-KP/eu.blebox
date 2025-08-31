@@ -1813,7 +1813,8 @@
       "capabilities": [
         "measure_pm25",
         "measure_pm1",
-        "measure_pm10"
+        "measure_pm10",
+        "measure_aqi"
       ],
       "platforms": [
         "local"
@@ -1897,6 +1898,35 @@
               "value": "",
               "label": {
                 "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Kick action"
+          },
+          "children": [
+            {
+              "id": "use_kick",
+              "type": "checkbox",
+              "value": true,
+              "label": {
+                "en": "Use Kick action to update measurements"
+              }
+            },
+            {
+              "id": "delay_after_kick",
+              "type": "number",
+              "label": {
+                "en": "Delay before next state polling (device inertia)"
+              },
+              "value": 65,
+              "min": 0,
+              "max": 3600,
+              "units": {
+                "en": "seconds"
               }
             }
           ]
@@ -4680,8 +4710,8 @@
         "lan"
       ],
       "images": {
-        "small": "/drivers/rollergate/assets/images/small.png",
-        "large": "/drivers/rollergate/assets/images/large.png"
+        "small": "/drivers/rollerGate/assets/images/small.png",
+        "large": "/drivers/rollerGate/assets/images/large.png"
       },
       "pair": [
         {
@@ -4803,7 +4833,7 @@
           ]
         }
       ],
-      "id": "rollergate"
+      "id": "rollerGate"
     },
     {
       "name": {
