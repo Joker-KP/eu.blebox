@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Fill level"
+  },
+  "units": {
+    "en": "%"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "min": 0,
+  "max": 100
+}

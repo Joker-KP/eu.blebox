@@ -1,0 +1,14 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Volume"
+  },
+  "units": {
+    "en": "L"
+  },
+  "decimals": 1,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

@@ -1,3 +1,26 @@
+function handleSwitchBoxWebhook(homey, query, driverId) {
+  const driver = homey.drivers.getDriver(driverId);
+  driver.getDevices().forEach(element => {
+    if(element.getData().id == query.device)
+    {
+      switch(query.action)
+      {
+        case 'click': element.onButtonClicked(query.input);
+                    break;
+        case 'clickLong': element.onButtonClickedLong(query.input);
+                    break;
+        case 'fallingEdge': element.onButtonFallingEdge(query.input);
+                    break;
+        case 'risingEdge': element.onButtonRisingEdge(query.input);
+                    break;
+        case 'anyEdge': element.onButtonAnyEdge(query.input);
+                    break;
+      }
+    }
+  });
+  return "{'code': 200}";
+}
+
 module.exports = {
     async actionBox({ homey, query }) {
       // you can access query parameters like "/?foo=bar" through `query.foo`
@@ -99,6 +122,46 @@ module.exports = {
       // perform other logic like mapping result data
   
       return "{'code': 200}";
+    },
+
+    async switchBox({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchbox');
+    },
+
+    async switchBoxD({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxd');
+    },
+
+    async switchBoxDC({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxdc');
+    },
+
+    async switchBoxDDCDIN({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxddcdin');
+    },
+
+    async switchBoxDDIN({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxddin');
+    },
+
+    async switchBoxDIN({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxdin');
+    },
+
+    async switchBoxLight({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxlight');
+    },
+
+    async switchBoxTPRO({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxtpro');
+    },
+
+    async switchBoxV3({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxv3');
+    },
+
+    async switchBoxSeparated({ homey, query }) {
+      return handleSwitchBoxWebhook(homey, query, 'switchboxseparated');
     },
 
     async proxiBox({ homey, query }) {

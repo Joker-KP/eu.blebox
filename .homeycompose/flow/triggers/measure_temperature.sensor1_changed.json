@@ -3,6 +3,9 @@
     "title": {
       "en": "The temperature on sensor 1 changed"
     },
+    "titleFormatted": {
+      "en": "The temperature on sensor 1 of [[device]] changed"
+    },
     "tokens": [
       {
         "name": "measure_temperature.sensor1",
@@ -17,7 +20,7 @@
         {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor1"
         }
     ]
   }

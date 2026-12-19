@@ -49,6 +49,18 @@ your home and outside.
 
 
 # Changelog
+
+v.4.4.1 (fork)
+- Synced with upstream 4.4.0, retaining airSensor AQI and kick measurements.
+- Existing airSensor devices upgrade in place; no deletion or pairing is required.
+- Existing kick settings are preserved. Missing settings default to kick enabled
+  with a 65-second measurement delay. A configured delay of zero is now honored.
+- The first state read is immediate. With the default 60-second polling interval
+  and 65-second kick delay, subsequent state reads are about 125 seconds apart.
+
+v.3.99.2
+- wlightBox v3 effect selector bugfix
+
 v.3.99.0
 - new "Add device" process. From now on for selected drivers you can select to automatically search for devices using mDNS-SD or to do it manually using user provided IP Address.
 - new integration methods for selected drivers - the user can choose to integrate using traditional polling or by using actions or both.

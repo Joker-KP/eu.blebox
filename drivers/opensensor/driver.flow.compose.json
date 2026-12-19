@@ -1,0 +1,118 @@
+{
+  "triggers": [
+    {
+      "id": "open_status_changed",
+      "title": {
+        "en": "Open status changed to"
+      },
+      "titleFormatted": {
+        "en": "Open status changed to [[open_status]]"
+      },
+      "tokens": [
+        {
+          "name": "open_status",
+          "type": "string",
+          "title": {
+            "en": "Open status"
+          },
+          "example": {
+            "en": "closed"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "open_status",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "any",
+              "title": {
+                "en": "any state"
+              }
+            },
+            {
+              "id": "open",
+              "title": {
+                "en": "Open"
+              }
+            },
+            {
+              "id": "unclosed_or_unlocked",
+              "title": {
+                "en": "Not closed or unlocked"
+              }
+            },
+            {
+              "id": "tilted",
+              "title": {
+                "en": "Tilted"
+              }
+            },
+            {
+              "id": "closed_but_unlocked",
+              "title": {
+                "en": "Closed but unlocked"
+              }
+            },
+            {
+              "id": "closed",
+              "title": {
+                "en": "Closed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "open_status_is",
+      "title": {
+        "en": "Open status !{{is|isn't}}"
+      },
+      "titleFormatted": {
+        "en": "Open status !{{is|isn't}} [[open_status]]"
+      },
+      "args": [
+        {
+          "name": "open_status",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "open",
+              "title": {
+                "en": "Open"
+              }
+            },
+            {
+              "id": "unclosed_or_unlocked",
+              "title": {
+                "en": "Not closed or unlocked"
+              }
+            },
+            {
+              "id": "tilted",
+              "title": {
+                "en": "Tilted"
+              }
+            },
+            {
+              "id": "closed_but_unlocked",
+              "title": {
+                "en": "Closed but unlocked"
+              }
+            },
+            {
+              "id": "closed",
+              "title": {
+                "en": "Closed"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

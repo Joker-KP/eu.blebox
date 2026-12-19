@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "eu.blebox",
-  "version": "3.99.1",
+  "version": "4.4.1",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [
@@ -19,8 +19,9 @@
   ],
   "permissions": [],
   "images": {
-    "small": "/assets/images/small.png",
-    "large": "/assets/images/large.png"
+    "small": "/assets/images/small.jpg",
+    "large": "/assets/images/large.jpg",
+    "xlarge": "/assets/images/xlarge.jpg"
   },
   "contributing": {
     "donate": {
@@ -62,6 +63,56 @@
     "rainSensor": {
       "method": "GET",
       "path": "/rainSensor",
+      "public": true
+    },
+    "switchBox": {
+      "method": "GET",
+      "path": "/switchBox",
+      "public": true
+    },
+    "switchBoxD": {
+      "method": "GET",
+      "path": "/switchBoxD",
+      "public": true
+    },
+    "switchBoxDC": {
+      "method": "GET",
+      "path": "/switchBoxDC",
+      "public": true
+    },
+    "switchBoxDDCDIN": {
+      "method": "GET",
+      "path": "/switchBoxDDCDIN",
+      "public": true
+    },
+    "switchBoxDDIN": {
+      "method": "GET",
+      "path": "/switchBoxDDIN",
+      "public": true
+    },
+    "switchBoxDIN": {
+      "method": "GET",
+      "path": "/switchBoxDIN",
+      "public": true
+    },
+    "switchBoxLight": {
+      "method": "GET",
+      "path": "/switchBoxLight",
+      "public": true
+    },
+    "switchBoxTPRO": {
+      "method": "GET",
+      "path": "/switchBoxTPRO",
+      "public": true
+    },
+    "switchBoxV3": {
+      "method": "GET",
+      "path": "/switchBoxV3",
+      "public": true
+    },
+    "switchBoxSeparated": {
+      "method": "GET",
+      "path": "/switchBoxSeparated",
       "public": true
     }
   },
@@ -393,6 +444,118 @@
         ]
       },
       {
+        "id": "dacboxd_dim_changed",
+        "title": {
+          "en": "The dim level changed"
+        },
+        "titleFormatted": {
+          "en": "[[channel]] dim level changed"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "brightness",
+            "type": "number",
+            "title": {
+              "en": "Dim level"
+            },
+            "example": 0.5
+          }
+        ]
+      },
+      {
+        "id": "dacboxd_turned_off",
+        "title": {
+          "en": "Channel turned off"
+        },
+        "titleFormatted": {
+          "en": "[[channel]] turned off"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
+        "id": "dacboxd_turned_on",
+        "title": {
+          "en": "Channel turned on"
+        },
+        "titleFormatted": {
+          "en": "[[channel]] turned on"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
         "id": "effect_selector_changed",
         "title": {
           "en": "The effect selector changed"
@@ -406,9 +569,323 @@
         ]
       },
       {
+        "id": "input1_any_edge",
+        "title": {
+          "en": "Any edge has been detected on input 1"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+          }
+        ]
+      },
+      {
+        "id": "input1_clicked",
+        "title": {
+          "en": "Input 1 has been clicked shortly"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+          }
+        ]
+      },
+      {
+        "id": "input1_clicked_long",
+        "title": {
+          "en": "Input 1 has been clicked long"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+          }
+        ]
+      },
+      {
+        "id": "input1_falling_edge",
+        "title": {
+          "en": "Falling edge has been detected on input 1"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+          }
+        ]
+      },
+      {
+        "id": "input1_rising_edge",
+        "title": {
+          "en": "Rising edge has been detected on input 1"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchbox|switchboxd|switchboxdc|switchboxddcdin|switchboxddin|switchboxdin|switchboxlight|switchboxtpro|switchboxv3|switchboxseparated"
+          }
+        ]
+      },
+      {
+        "id": "input2_any_edge",
+        "title": {
+          "en": "Any edge has been detected on input 2"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input2_clicked",
+        "title": {
+          "en": "Input 2 has been clicked shortly"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input2_clicked_long",
+        "title": {
+          "en": "Input 2 has been clicked long"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input2_falling_edge",
+        "title": {
+          "en": "Falling edge has been detected on input 2"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input2_rising_edge",
+        "title": {
+          "en": "Rising edge has been detected on input 2"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input3_any_edge",
+        "title": {
+          "en": "Any edge has been detected on input 3"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input3_clicked",
+        "title": {
+          "en": "Input 3 has been clicked shortly"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input3_clicked_long",
+        "title": {
+          "en": "Input 3 has been clicked long"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input3_falling_edge",
+        "title": {
+          "en": "Falling edge has been detected on input 3"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "input3_rising_edge",
+        "title": {
+          "en": "Rising edge has been detected on input 3"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_activated",
+        "title": {
+          "en": "Input became active"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] became active"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_changed",
+        "title": {
+          "en": "Input state changed"
+        },
+        "titleFormatted": {
+          "en": "State of [[input]] of [[device]] changed"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          },
+          {
+            "name": "active",
+            "type": "boolean",
+            "title": {
+              "en": "Active"
+            },
+            "example": true
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_deactivated",
+        "title": {
+          "en": "Input became inactive"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] became inactive"
+        },
+        "tokens": [
+          {
+            "name": "input_name",
+            "type": "string",
+            "title": {
+              "en": "Input name"
+            },
+            "example": "Input 1"
+          }
+        ],
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
         "id": "measure_temperature.sensor1_changed",
         "title": {
           "en": "The temperature on sensor 1 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 1 of [[device]] changed"
         },
         "tokens": [
           {
@@ -424,7 +901,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor1"
           }
         ]
       },
@@ -432,6 +909,9 @@
         "id": "measure_temperature.sensor2_changed",
         "title": {
           "en": "The temperature on sensor 2 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 2 of [[device]] changed"
         },
         "tokens": [
           {
@@ -447,7 +927,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor2"
           }
         ]
       },
@@ -455,6 +935,9 @@
         "id": "measure_temperature.sensor3_changed",
         "title": {
           "en": "The temperature on sensor 3 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 3 of [[device]] changed"
         },
         "tokens": [
           {
@@ -470,7 +953,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor3"
           }
         ]
       },
@@ -478,6 +961,9 @@
         "id": "measure_temperature.sensor4_changed",
         "title": {
           "en": "The temperature on sensor 4 changed"
+        },
+        "titleFormatted": {
+          "en": "The temperature on sensor 4 of [[device]] changed"
         },
         "tokens": [
           {
@@ -493,7 +979,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=tempsensorpro|tempsensorac"
+            "filter": "capabilities=measure_temperature.sensor4"
           }
         ]
       },
@@ -510,6 +996,88 @@
             "name": "device",
             "type": "device",
             "filter": "capabilities=thermostat_state"
+          }
+        ]
+      },
+      {
+        "id": "co2_level_changed",
+        "title": {
+          "en": "Ventilation level changed to"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level changed to [[co2_level]]"
+        },
+        "tokens": [
+          {
+            "name": "co2_level",
+            "type": "string",
+            "title": {
+              "en": "Ventilation level"
+            },
+            "example": {
+              "en": "good"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any level"
+                }
+              },
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
           }
         ]
       },
@@ -583,6 +1151,76 @@
         ]
       },
       {
+        "id": "open_status_changed",
+        "title": {
+          "en": "Open status changed to"
+        },
+        "titleFormatted": {
+          "en": "Open status changed to [[open_status]]"
+        },
+        "tokens": [
+          {
+            "name": "open_status",
+            "type": "string",
+            "title": {
+              "en": "Open status"
+            },
+            "example": {
+              "en": "closed"
+            }
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=opensensor"
+          },
+          {
+            "name": "open_status",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any state"
+                }
+              },
+              {
+                "id": "open",
+                "title": {
+                  "en": "Open"
+                }
+              },
+              {
+                "id": "unclosed_or_unlocked",
+                "title": {
+                  "en": "Not closed or unlocked"
+                }
+              },
+              {
+                "id": "tilted",
+                "title": {
+                  "en": "Tilted"
+                }
+              },
+              {
+                "id": "closed_but_unlocked",
+                "title": {
+                  "en": "Closed but unlocked"
+                }
+              },
+              {
+                "id": "closed",
+                "title": {
+                  "en": "Closed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "onoff.relay1_true",
         "title": {
           "en": "Relay 1 turned on"
@@ -631,6 +1269,58 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_true",
+        "title": {
+          "en": "Relay 1 turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_false",
+        "title": {
+          "en": "Relay 1 turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_true",
+        "title": {
+          "en": "Relay 2 turned on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_false",
+        "title": {
+          "en": "Relay 2 turned off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
           }
         ]
       },
@@ -765,6 +1455,75 @@
         ]
       },
       {
+        "id": "measure_fill_level_changed",
+        "title": {
+          "en": "Fill level changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_fill_level",
+            "type": "number",
+            "title": {
+              "en": "Fill level (%)"
+            },
+            "example": 50
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_liquid_height_changed",
+        "title": {
+          "en": "Liquid height changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_liquid_height",
+            "type": "number",
+            "title": {
+              "en": "Liquid height (cm)"
+            },
+            "example": 120
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_volume_changed",
+        "title": {
+          "en": "Volume changed"
+        },
+        "tokens": [
+          {
+            "name": "measure_volume",
+            "type": "number",
+            "title": {
+              "en": "Volume (L)"
+            },
+            "example": 3000
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          }
+        ]
+      },
+      {
         "id": "measure_wind_strength.avg1_changed",
         "title": {
           "en": "The average wind strength changed"
@@ -791,7 +1550,655 @@
         ]
       }
     ],
+    "conditions": [
+      {
+        "id": "dacboxd_is_on",
+        "title": {
+          "en": "Channel !{{is|isn't}} turned on"
+        },
+        "titleFormatted": {
+          "en": "[[channel]] !{{is|isn't}} turned on"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
+        "id": "inputsensor_input_is_active",
+        "title": {
+          "en": "Input !{{is|isn't}} active"
+        },
+        "titleFormatted": {
+          "en": "[[input]] of [[device]] !{{is|isn't}} active"
+        },
+        "args": [
+          {
+            "name": "input",
+            "type": "autocomplete",
+            "title": {
+              "en": "Input"
+            },
+            "placeholder": {
+              "en": "Input"
+            }
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=alarm_generic.input1"
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor1_isgreater",
+        "title": {
+          "en": "Temperature on sensor 1 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 1 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor1"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor2_isgreater",
+        "title": {
+          "en": "Temperature on sensor 2 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 2 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor2"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor3_isgreater",
+        "title": {
+          "en": "Temperature on sensor 3 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 3 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor3"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "measure_temperature.sensor4_isgreater",
+        "title": {
+          "en": "Temperature on sensor 4 !{{is|is not}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Temperature on sensor 4 of [[device]] !{{is|is not}} greater than [[value]] °C"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "capabilities=measure_temperature.sensor4"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": -55,
+            "max": 125,
+            "step": 0.1,
+            "placeholder": {
+              "en": "°C"
+            }
+          }
+        ]
+      },
+      {
+        "id": "co2_level_is",
+        "title": {
+          "en": "Ventilation level !{{is|isn't}}"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level !{{is|isn't}} [[co2_level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "co2_level_at_least",
+        "title": {
+          "en": "Ventilation level !{{is|isn't}} equal to or worse than"
+        },
+        "titleFormatted": {
+          "en": "Ventilation level !{{is|isn't}} equal to or worse than [[co2_level]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=co2sensor"
+          },
+          {
+            "name": "co2_level",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "excellent",
+                "title": {
+                  "en": "Excellent (< 450 ppm)"
+                }
+              },
+              {
+                "id": "good",
+                "title": {
+                  "en": "Good (450–949 ppm)"
+                }
+              },
+              {
+                "id": "acceptable",
+                "title": {
+                  "en": "Acceptable (950–1199 ppm)"
+                }
+              },
+              {
+                "id": "moderate",
+                "title": {
+                  "en": "Moderate (1200–1749 ppm)"
+                }
+              },
+              {
+                "id": "poor",
+                "title": {
+                  "en": "Poor (1750–2499 ppm)"
+                }
+              },
+              {
+                "id": "insufficient",
+                "title": {
+                  "en": "Insufficient (2500–4999 ppm)"
+                }
+              },
+              {
+                "id": "critical",
+                "title": {
+                  "en": "Critical (≥ 5000 ppm)"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "open_status_is",
+        "title": {
+          "en": "Open status !{{is|isn't}}"
+        },
+        "titleFormatted": {
+          "en": "Open status !{{is|isn't}} [[open_status]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=opensensor"
+          },
+          {
+            "name": "open_status",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "open",
+                "title": {
+                  "en": "Open"
+                }
+              },
+              {
+                "id": "unclosed_or_unlocked",
+                "title": {
+                  "en": "Not closed or unlocked"
+                }
+              },
+              {
+                "id": "tilted",
+                "title": {
+                  "en": "Tilted"
+                }
+              },
+              {
+                "id": "closed_but_unlocked",
+                "title": {
+                  "en": "Closed but unlocked"
+                }
+              },
+              {
+                "id": "closed",
+                "title": {
+                  "en": "Closed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "onoff.relay1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relay2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydin1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydin2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro1_turnedonoff",
+        "title": {
+          "en": "Is relay 1 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro2_turnedonoff",
+        "title": {
+          "en": "Is relay 2 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaypro3_turnedonoff",
+        "title": {
+          "en": "Is relay 3 turned !{{on|off}}"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxtpro"
+          }
+        ]
+      },
+      {
+        "id": "measure_fill_level_greater",
+        "title": {
+          "en": "Fill level !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Fill level !{{is|isn't}} greater than [[value]] %"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "%"
+            },
+            "min": 0,
+            "max": 100
+          }
+        ]
+      },
+      {
+        "id": "measure_liquid_height_greater",
+        "title": {
+          "en": "Liquid height !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Liquid height !{{is|isn't}} greater than [[value]] cm"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "cm"
+            },
+            "min": 0
+          }
+        ]
+      },
+      {
+        "id": "measure_volume_greater",
+        "title": {
+          "en": "Volume !{{is|isn't}} greater than"
+        },
+        "titleFormatted": {
+          "en": "Volume !{{is|isn't}} greater than [[value]] L"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=tanksensorpro"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "placeholder": {
+              "en": "L"
+            },
+            "min": 0
+          }
+        ]
+      }
+    ],
     "actions": [
+      {
+        "id": "dacboxd_set_dim",
+        "title": {
+          "en": "Set dim level to..."
+        },
+        "titleFormatted": {
+          "en": "Set [[channel]] dim level to [[brightness]]"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "brightness",
+            "type": "range",
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "label": "%",
+            "labelMultiplier": 100,
+            "labelDecimals": 0
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
+        "id": "dacboxd_turn_off",
+        "title": {
+          "en": "Turn channel off"
+        },
+        "titleFormatted": {
+          "en": "Turn [[channel]] off"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
+      {
+        "id": "dacboxd_turn_on",
+        "title": {
+          "en": "Turn channel on"
+        },
+        "titleFormatted": {
+          "en": "Turn [[channel]] on"
+        },
+        "args": [
+          {
+            "name": "channel",
+            "type": "dropdown",
+            "values": [
+              {
+                "id": "0",
+                "label": {
+                  "en": "Channel 1"
+                }
+              },
+              {
+                "id": "1",
+                "label": {
+                  "en": "Channel 2"
+                }
+              }
+            ]
+          },
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=dacboxd"
+          }
+        ]
+      },
       {
         "id": "dim_blue",
         "title": {
@@ -1122,7 +2529,7 @@
           {
             "name": "device",
             "type": "device",
-            "filter": "driver_id=wlightbox|wlightboxpro|wlightboxs|wlightboxspro|pixelbox"
+            "filter": "driver_id=wlightbox|wlightboxpro|wlightboxs|wlightboxspro|pixelbox|wlightboxv3"
           }
         ]
       },
@@ -1201,6 +2608,84 @@
             "type": "device",
             "name": "device",
             "filter": "driver_id=switchboxd"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_on",
+        "title": {
+          "en": "Turn relay 1 on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_off",
+        "title": {
+          "en": "Turn relay 1 off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_on",
+        "title": {
+          "en": "Turn relay 2 on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_off",
+        "title": {
+          "en": "Turn relay 2 off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin1_toggle",
+        "title": {
+          "en": "Toggle relay 1 on or off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
+          }
+        ]
+      },
+      {
+        "id": "onoff.relaydcdin2_toggle",
+        "title": {
+          "en": "Toggle relay 2 on or off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=switchboxddcdin"
           }
         ]
       },
@@ -1455,99 +2940,6 @@
           }
         ]
       }
-    ],
-    "conditions": [
-      {
-        "id": "onoff.relay1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxd"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relay2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxd"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaydin1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxddin"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaydin2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxddin"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro1_turnedonoff",
-        "title": {
-          "en": "Is relay 1 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro2_turnedonoff",
-        "title": {
-          "en": "Is relay 2 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
-          }
-        ]
-      },
-      {
-        "id": "onoff.relaypro3_turnedonoff",
-        "title": {
-          "en": "Is relay 3 turned !{{on|off}}"
-        },
-        "args": [
-          {
-            "type": "device",
-            "name": "device",
-            "filter": "driver_id=switchboxtpro"
-          }
-        ]
-      }
     ]
   },
   "drivers": [
@@ -1588,6 +2980,7 @@
         "large": "/drivers/actionbox/assets/images/large.png",
         "xlarge": "/drivers/actionbox/assets/images/xlarge.png"
       },
+      "id": "actionbox",
       "settings": [
         {
           "type": "group",
@@ -1632,7 +3025,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -1650,33 +3043,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "actionbox"
+      ]
     },
     {
       "name": {
@@ -1715,6 +3111,7 @@
         "large": "/drivers/actionboxs/assets/images/large.png",
         "xlarge": "/drivers/actionboxs/assets/images/xlarge.png"
       },
+      "id": "actionboxs",
       "settings": [
         {
           "type": "group",
@@ -1759,7 +3156,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -1777,33 +3174,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "actionboxs"
+      ]
     },
     {
       "name": {
@@ -1851,6 +3251,7 @@
           "usageConstant": 1
         }
       },
+      "id": "airsensor",
       "settings": [
         {
           "type": "group",
@@ -1895,7 +3296,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -1942,33 +3343,338 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "co2Sensor"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_co2",
+        "co2_level"
       ],
-      "id": "airsensor"
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/co2sensor/assets/images/small.png",
+        "large": "/drivers/co2sensor/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "co2sensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "dacBoxD DC"
+      },
+      "class": "light",
+      "capabilities": [
+        "dim.channel1",
+        "onoff.channel1",
+        "dim.channel2",
+        "onoff.channel2"
+      ],
+      "capabilitiesOptions": {
+        "dim.channel1": {
+          "title": {
+            "en": "Channel 1 level"
+          }
+        },
+        "onoff.channel1": {
+          "title": {
+            "en": "Channel 1"
+          }
+        },
+        "dim.channel2": {
+          "title": {
+            "en": "Channel 2 level"
+          }
+        },
+        "onoff.channel2": {
+          "title": {
+            "en": "Channel 2"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/dacboxd/assets/images/small.png",
+        "large": "/drivers/dacboxd/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageOn": 1,
+          "usageOff": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "dacboxd",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -2015,6 +3721,7 @@
         "small": "/drivers/dimmerbox/assets/images/small.png",
         "large": "/drivers/dimmerbox/assets/images/large.png"
       },
+      "id": "dimmerbox",
       "settings": [
         {
           "type": "group",
@@ -2059,7 +3766,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -2693,33 +4400,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "dimmerbox"
+      ]
     },
     {
       "name": {
@@ -2761,6 +4471,7 @@
         "small": "/drivers/dimmerbox_v2/assets/images/small.png",
         "large": "/drivers/dimmerbox_v2/assets/images/large.png"
       },
+      "id": "dimmerbox_v2",
       "settings": [
         {
           "type": "group",
@@ -3415,33 +5126,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "dimmerbox_v2"
+      ]
     },
     {
       "name": {
@@ -3469,24 +5183,31 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/doorBox_v2/assets/images/small.png",
         "large": "/drivers/doorBox_v2/assets/images/large.png"
       },
       "pair": [
         {
-          "id": "list_doorBoxesv2",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_doorBoxesv2"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_doorBoxesv2",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "doorBox_v2",
       "settings": [
         {
           "type": "group",
@@ -3516,6 +5237,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -3524,6 +5261,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -3539,33 +5284,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "doorBox_v2"
+      ]
     },
     {
       "name": {
@@ -3596,6 +5344,7 @@
           "id": "pair"
         }
       ],
+      "id": "doorbox",
       "settings": [
         {
           "type": "group",
@@ -3648,33 +5397,434 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "doorBox PRO"
+      },
+      "class": "button",
+      "capabilities": [
+        "button",
+        "alarm_contact"
       ],
-      "id": "doorbox"
+      "capabilitiesOptions": {
+        "alarm_contact": {
+          "title": "Gate open alarm"
+        }
+      },
+      "energy": {
+        "approximation": {
+          "usageOn": 1,
+          "usageOff": 1
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/doorboxpro/assets/images/small.png",
+        "large": "/drivers/doorboxpro/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "doorboxpro",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "username",
+              "type": "text",
+              "label": {
+                "en": "Username"
+              }
+            },
+            {
+              "id": "password",
+              "type": "password",
+              "label": {
+                "en": "Password"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "energyMeter DIN"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_power",
+        "meter_power.imported",
+        "meter_power.exported",
+        "measure_frequency",
+        "measure_reactive_power",
+        "measure_apparent_power",
+        "meter_reactive_energy.imported",
+        "meter_reactive_energy.exported",
+        "measure_power.phase1",
+        "measure_voltage.phase1",
+        "measure_current.phase1",
+        "measure_power.phase2",
+        "measure_voltage.phase2",
+        "measure_current.phase2",
+        "measure_power.phase3",
+        "measure_voltage.phase3",
+        "measure_current.phase3"
+      ],
+      "capabilitiesOptions": {
+        "measure_power": {
+          "title": {
+            "en": "Power"
+          }
+        },
+        "meter_power.imported": {
+          "title": {
+            "en": "Imported energy"
+          }
+        },
+        "meter_power.exported": {
+          "title": {
+            "en": "Exported energy"
+          }
+        },
+        "measure_frequency": {
+          "title": {
+            "en": "Frequency"
+          }
+        },
+        "measure_reactive_power": {
+          "title": {
+            "en": "Reactive power"
+          }
+        },
+        "measure_apparent_power": {
+          "title": {
+            "en": "Apparent power"
+          }
+        },
+        "meter_reactive_energy.imported": {
+          "title": {
+            "en": "Imported reactive energy"
+          }
+        },
+        "meter_reactive_energy.exported": {
+          "title": {
+            "en": "Exported reactive energy"
+          }
+        },
+        "measure_power.phase1": {
+          "title": {
+            "en": "Power L1"
+          }
+        },
+        "measure_voltage.phase1": {
+          "title": {
+            "en": "Voltage L1"
+          }
+        },
+        "measure_current.phase1": {
+          "title": {
+            "en": "Current L1"
+          }
+        },
+        "measure_power.phase2": {
+          "title": {
+            "en": "Power L2"
+          }
+        },
+        "measure_voltage.phase2": {
+          "title": {
+            "en": "Voltage L2"
+          }
+        },
+        "measure_current.phase2": {
+          "title": {
+            "en": "Current L2"
+          }
+        },
+        "measure_power.phase3": {
+          "title": {
+            "en": "Power L3"
+          }
+        },
+        "measure_voltage.phase3": {
+          "title": {
+            "en": "Voltage L3"
+          }
+        },
+        "measure_current.phase3": {
+          "title": {
+            "en": "Current L3"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/energymeterdin/assets/images/small.png",
+        "large": "/drivers/energymeterdin/assets/images/large.png"
+      },
+      "energy": {
+        "cumulative": true,
+        "cumulativeImportedCapability": "meter_power.imported",
+        "cumulativeExportedCapability": "meter_power.exported"
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "energymeterdin",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -3719,6 +5869,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "floodsensor",
       "settings": [
         {
           "type": "group",
@@ -3791,7 +5942,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -3809,33 +5960,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "floodsensor"
+      ]
     },
     {
       "name": {
@@ -3863,24 +6017,31 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/gatebox/assets/images/small.png",
         "large": "/drivers/gatebox/assets/images/large.png"
       },
       "pair": [
         {
-          "id": "list_gateboxes",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_gateboxes"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_gateboxes",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "gatebox",
       "settings": [
         {
           "type": "group",
@@ -3910,6 +6071,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -3918,6 +6095,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -3933,33 +6118,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "gatebox"
+      ]
     },
     {
       "name": {
@@ -3987,24 +6175,31 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/gateboxpro/assets/images/small.png",
         "large": "/drivers/gateboxpro/assets/images/large.png"
       },
       "pair": [
         {
-          "id": "list_gateboxes",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_gateboxes"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_gateboxes",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "gateboxpro",
       "settings": [
         {
           "type": "group",
@@ -4034,6 +6229,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -4042,6 +6253,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -4057,33 +6276,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "gateboxpro"
+      ]
     },
     {
       "name": {
@@ -4132,6 +6354,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "humiditysensor",
       "settings": [
         {
           "type": "group",
@@ -4176,7 +6399,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4194,33 +6417,649 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "inputSensorD"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_generic.input1",
+        "alarm_generic.input2"
       ],
-      "id": "humiditysensor"
+      "capabilitiesOptions": {
+        "alarm_generic.input1": {
+          "title": {
+            "en": "Input 1"
+          }
+        },
+        "alarm_generic.input2": {
+          "title": {
+            "en": "Input 2"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/inputsensord/assets/images/small.png",
+        "large": "/drivers/inputsensord/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "inputsensord",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "inputSensorQ"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_generic.input1",
+        "alarm_generic.input2",
+        "alarm_generic.input3",
+        "alarm_generic.input4"
+      ],
+      "capabilitiesOptions": {
+        "alarm_generic.input1": {
+          "title": {
+            "en": "Input 1"
+          }
+        },
+        "alarm_generic.input2": {
+          "title": {
+            "en": "Input 2"
+          }
+        },
+        "alarm_generic.input3": {
+          "title": {
+            "en": "Input 3"
+          }
+        },
+        "alarm_generic.input4": {
+          "title": {
+            "en": "Input 4"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/inputsensorq/assets/images/small.png",
+        "large": "/drivers/inputsensorq/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "inputsensorq",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "luxSensor"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_luminance",
+        "measure_luminance.avg",
+        "measure_luminance.max"
+      ],
+      "capabilitiesOptions": {
+        "measure_luminance": {
+          "title": {
+            "en": "Illuminance"
+          }
+        },
+        "measure_luminance.avg": {
+          "title": {
+            "en": "Average illuminance"
+          }
+        },
+        "measure_luminance.max": {
+          "title": {
+            "en": "Maximum illuminance"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/luxsensor/assets/images/small.png",
+        "large": "/drivers/luxsensor/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "luxsensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": {
+        "en": "openSensor"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_contact",
+        "open_status"
+      ],
+      "capabilitiesOptions": {
+        "alarm_contact": {
+          "title": {
+            "en": "Open"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/opensensor/assets/images/small.png",
+        "large": "/drivers/opensensor/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "opensensor",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -4306,6 +7145,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "pixelbox",
       "settings": [
         {
           "type": "group",
@@ -4350,7 +7190,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4376,33 +7216,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "pixelbox"
+      ]
     },
     {
       "name": {
@@ -4441,6 +7284,7 @@
         "large": "/drivers/proxibox/assets/images/large.png",
         "xlarge": "/drivers/proxibox/assets/images/xlarge.png"
       },
+      "id": "proxibox",
       "settings": [
         {
           "type": "group",
@@ -4485,7 +7329,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4503,33 +7347,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "proxibox"
+      ]
     },
     {
       "name": {
@@ -4575,6 +7422,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "rainsensor",
       "settings": [
         {
           "type": "group",
@@ -4647,7 +7495,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4665,33 +7513,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "rainsensor"
+      ]
     },
     {
       "name": {
@@ -4738,6 +7589,7 @@
           "usageConstant": 1
         }
       },
+      "id": "rollerGate",
       "settings": [
         {
           "type": "group",
@@ -4782,7 +7634,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4807,33 +7659,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "rollerGate"
+      ]
     },
     {
       "name": {
@@ -4886,6 +7741,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "saunabox",
       "settings": [
         {
           "type": "group",
@@ -4930,7 +7786,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -4948,33 +7804,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "saunabox"
+      ]
     },
     {
       "name": {
@@ -5023,6 +7882,7 @@
           "usageConstant": 1
         }
       },
+      "id": "shutterbox",
       "settings": [
         {
           "type": "group",
@@ -5067,7 +7927,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -5092,33 +7952,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "shutterbox"
+      ]
     },
     {
       "name": {
@@ -5167,6 +8030,7 @@
           "usageConstant": 1
         }
       },
+      "id": "shutterboxdc",
       "settings": [
         {
           "type": "group",
@@ -5211,7 +8075,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -5236,33 +8100,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "shutterboxdc"
+      ]
     },
     {
       "name": {
@@ -5311,6 +8178,7 @@
           "usageConstant": 1
         }
       },
+      "id": "shutterboxdin",
       "settings": [
         {
           "type": "group",
@@ -5355,7 +8223,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -5380,33 +8248,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "shutterboxdin"
+      ]
     },
     {
       "name": {
@@ -5422,7 +8293,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchbox/assets/images/small.png",
         "large": "/drivers/switchbox/assets/images/large.png",
@@ -5430,17 +8300,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxes",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxes"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxes",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchbox",
       "settings": [
         {
           "type": "group",
@@ -5456,6 +8334,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5464,6 +8358,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -5479,33 +8381,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "switchbox"
+      ]
     },
     {
       "name": {
@@ -5542,24 +8447,31 @@
           "usageOff": 1
         }
       },
-      "discovery": "bbxsrv",
-      "pair": [
-        {
-          "id": "list_dswitchboxes",
-          "template": "list_devices",
-          "navigation": {
-            "next": "add_dswitchboxes"
-          }
-        },
-        {
-          "id": "add_dswitchboxes",
-          "template": "add_devices"
-        }
-      ],
       "images": {
         "small": "/drivers/switchboxd/assets/images/small.png",
         "large": "/drivers/switchboxd/assets/images/large.png"
       },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "switchboxd",
       "settings": [
         {
           "type": "group",
@@ -5575,6 +8487,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5583,6 +8511,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -5598,33 +8534,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "switchboxd"
+      ]
     },
     {
       "name": {
@@ -5640,7 +8579,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchboxdc/assets/images/small.png",
         "large": "/drivers/switchboxdc/assets/images/large.png",
@@ -5648,17 +8586,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxdces",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxdces"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxdces",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxdc",
       "settings": [
         {
           "type": "group",
@@ -5674,6 +8620,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5682,6 +8644,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -5697,51 +8667,54 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "switchboxdc"
+      ]
     },
     {
       "name": {
-        "en": "switchBoxD DIN"
+        "en": "switchBoxD DC DIN"
       },
       "class": "socket",
       "capabilities": [
-        "onoff.relaydin1",
-        "onoff.relaydin2"
+        "onoff.relaydcdin1",
+        "onoff.relaydcdin2"
       ],
       "capabilitiesOptions": {
-        "onoff.relay1": {
+        "onoff.relaydcdin1": {
           "title": {
             "en": "Relay 1",
             "nl": "Relay 1"
           }
         },
-        "onoff.relay2": {
+        "onoff.relaydcdin2": {
           "title": {
             "en": "Relay 2",
             "nl": "Relay 2"
@@ -5754,25 +8727,31 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
-        "small": "/drivers/switchboxddin/assets/images/small.png",
-        "large": "/drivers/switchboxddin/assets/images/large.png",
-        "xlarge": "/drivers/switchboxddin/assets/images/xlarge.png"
+        "small": "/drivers/switchboxddcdin/assets/images/small.png",
+        "large": "/drivers/switchboxddcdin/assets/images/large.png"
       },
       "pair": [
         {
-          "id": "list_switchboxesDDin",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxesDDIN"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxesDDIN",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxddcdin",
       "settings": [
         {
           "type": "group",
@@ -5788,6 +8767,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5796,6 +8791,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -5811,33 +8814,184 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "switchBoxD DIN"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff.relaydin1",
+        "onoff.relaydin2"
       ],
-      "id": "switchboxddin"
+      "capabilitiesOptions": {
+        "onoff.relaydin1": {
+          "title": {
+            "en": "Relay 1",
+            "nl": "Relay 1"
+          }
+        },
+        "onoff.relaydin2": {
+          "title": {
+            "en": "Relay 2",
+            "nl": "Relay 2"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/switchboxddin/assets/images/small.png",
+        "large": "/drivers/switchboxddin/assets/images/large.png",
+        "xlarge": "/drivers/switchboxddin/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "switchboxddin",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -5855,7 +9009,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchboxdin/assets/images/small.png",
         "large": "/drivers/switchboxdin/assets/images/large.png",
@@ -5863,17 +9016,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxdines",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxdines"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxdines",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxdin",
       "settings": [
         {
           "type": "group",
@@ -5889,6 +9050,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5897,6 +9074,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -5912,33 +9097,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "switchboxdin"
+      ]
     },
     {
       "name": {
@@ -5954,7 +9142,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchboxlight/assets/images/small.png",
         "large": "/drivers/switchboxlight/assets/images/large.png",
@@ -5962,17 +9149,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxeslight",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxeslight"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxeslight",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxlight",
       "settings": [
         {
           "type": "group",
@@ -5988,6 +9183,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -5996,6 +9207,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -6011,33 +9230,169 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "switchBox Separated"
+      },
+      "class": "socket",
+      "capabilities": [
+        "onoff"
       ],
-      "id": "switchboxlight"
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/switchboxseparated/assets/images/small.png",
+        "large": "/drivers/switchboxseparated/assets/images/large.png",
+        "xlarge": "/drivers/switchboxseparated/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "switchboxseparated",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -6050,19 +9405,19 @@
         "onoff.relaypro3"
       ],
       "capabilitiesOptions": {
-        "onoff.relay1": {
+        "onoff.relaypro1": {
           "title": {
             "en": "Relay 1",
             "nl": "Relay 1"
           }
         },
-        "onoff.relay2": {
+        "onoff.relaypro2": {
           "title": {
             "en": "Relay 2",
             "nl": "Relay 2"
           }
         },
-        "onoff.relay3": {
+        "onoff.relaypro3": {
           "title": {
             "en": "Relay 3",
             "nl": "Relay 3"
@@ -6075,7 +9430,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchboxtpro/assets/images/small.png",
         "large": "/drivers/switchboxtpro/assets/images/large.png",
@@ -6083,17 +9437,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxesTPRO",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxesTPRO"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxesTPRO",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxtpro",
       "settings": [
         {
           "type": "group",
@@ -6109,6 +9471,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -6117,6 +9495,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -6132,33 +9518,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "switchboxtpro"
+      ]
     },
     {
       "name": {
@@ -6176,7 +9565,6 @@
       "connectivity": [
         "lan"
       ],
-      "discovery": "bbxsrv",
       "images": {
         "small": "/drivers/switchboxv3/assets/images/small.png",
         "large": "/drivers/switchboxv3/assets/images/large.png",
@@ -6184,17 +9572,25 @@
       },
       "pair": [
         {
-          "id": "list_switchboxesv3",
-          "template": "list_devices",
+          "id": "add_blebox_device",
           "navigation": {
-            "next": "add_switchboxesv3"
+            "next": "list_blebox_devices"
           }
         },
         {
-          "id": "add_switchboxesv3",
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
           "template": "add_devices"
         }
       ],
+      "id": "switchboxv3",
       "settings": [
         {
           "type": "group",
@@ -6210,6 +9606,22 @@
               }
             },
             {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
               "id": "poll_interval",
               "type": "number",
               "label": {
@@ -6218,6 +9630,14 @@
               "attr": {
                 "min": 500,
                 "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
               }
             }
           ]
@@ -6233,33 +9653,176 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "tankSensor PRO"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_fill_level",
+        "measure_liquid_height",
+        "measure_volume"
       ],
-      "id": "switchboxv3"
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/tanksensorpro/assets/images/small.png",
+        "large": "/drivers/tanksensorpro/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "tanksensorpro",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -6304,6 +9867,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "tempsensor",
       "settings": [
         {
           "type": "group",
@@ -6348,7 +9912,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -6366,33 +9930,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "tempsensor"
+      ]
     },
     {
       "name": {
@@ -6462,6 +10029,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "tempsensorac",
       "settings": [
         {
           "type": "group",
@@ -6506,7 +10074,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -6524,33 +10092,198 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
+      ]
+    },
+    {
+      "name": {
+        "en": "tempSensor DIN"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "measure_temperature.sensor1",
+        "measure_temperature.sensor2",
+        "measure_temperature.sensor3",
+        "measure_temperature.sensor4"
       ],
-      "id": "tempsensorac"
+      "capabilitiesOptions": {
+        "measure_temperature.sensor1": {
+          "title": {
+            "en": "Temperature 1"
+          }
+        },
+        "measure_temperature.sensor2": {
+          "title": {
+            "en": "Temperature 2"
+          }
+        },
+        "measure_temperature.sensor3": {
+          "title": {
+            "en": "Temperature 3"
+          }
+        },
+        "measure_temperature.sensor4": {
+          "title": {
+            "en": "Temperature 4"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/tempsensordin/assets/images/small.png",
+        "large": "/drivers/tempsensordin/assets/images/large.png"
+      },
+      "energy": {
+        "approximation": {
+          "usageConstant": 1
+        }
+      },
+      "pair": [
+        {
+          "id": "add_blebox_device",
+          "navigation": {
+            "next": "list_blebox_devices"
+          }
+        },
+        {
+          "id": "list_blebox_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices",
+            "prev": "add_blebox_device"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "tempsensordin",
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "General settings"
+          },
+          "children": [
+            {
+              "id": "address",
+              "type": "text",
+              "label": {
+                "en": "IP Address"
+              }
+            },
+            {
+              "id": "webhooks_enabled",
+              "type": "label",
+              "value": "No",
+              "label": {
+                "en": "Action webhooks enabled"
+              }
+            },
+            {
+              "id": "polling_enabled",
+              "type": "label",
+              "value": "Yes",
+              "label": {
+                "en": "Polling enabled"
+              }
+            },
+            {
+              "id": "poll_interval",
+              "type": "number",
+              "label": {
+                "en": "Poll interval [ms]"
+              },
+              "attr": {
+                "min": 500,
+                "max": 60000
+              }
+            },
+            {
+              "id": "last_poll",
+              "type": "label",
+              "value": "n/a",
+              "label": {
+                "en": "Last poll"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Device properties"
+          },
+          "children": [
+            {
+              "id": "product",
+              "type": "label",
+              "label": {
+                "en": "Product name"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "apiLevel",
+              "type": "label",
+              "label": {
+                "en": "API Level"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "hv",
+              "type": "label",
+              "label": {
+                "en": "Hardware version"
+              },
+              "value": "n/a"
+            },
+            {
+              "id": "fv",
+              "type": "label",
+              "label": {
+                "en": "Firmware version"
+              },
+              "value": "n/a"
+            }
+          ]
+        }
+      ]
     },
     {
       "name": {
@@ -6620,6 +10353,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "tempsensorpro",
       "settings": [
         {
           "type": "group",
@@ -6664,7 +10398,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -6682,33 +10416,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "tempsensorpro"
+      ]
     },
     {
       "name": {
@@ -6772,6 +10509,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "thermobox",
       "settings": [
         {
           "type": "group",
@@ -6816,7 +10554,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -6834,28 +10572,32 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         },
@@ -6891,8 +10633,7 @@
             }
           ]
         }
-      ],
-      "id": "thermobox"
+      ]
     },
     {
       "name": {
@@ -6948,6 +10689,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "windrainsensor",
       "settings": [
         {
           "type": "group",
@@ -6992,7 +10734,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -7010,33 +10752,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "windrainsensor"
+      ]
     },
     {
       "name": {
@@ -7090,6 +10835,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "windsensorpro",
       "settings": [
         {
           "type": "group",
@@ -7134,7 +10880,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -7152,33 +10898,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "windsensorpro"
+      ]
     },
     {
       "name": {
@@ -7264,6 +11013,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "wlightbox",
       "settings": [
         {
           "type": "group",
@@ -7308,7 +11058,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -7334,33 +11084,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "wlightbox"
+      ]
     },
     {
       "name": {
@@ -7446,6 +11199,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "wlightboxpro",
       "settings": [
         {
           "type": "group",
@@ -7490,7 +11244,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -7516,33 +11270,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "wlightboxpro"
+      ]
     },
     {
       "name": {
@@ -7590,6 +11347,7 @@
         "small": "/drivers/wlightboxs/assets/images/small.png",
         "large": "/drivers/wlightboxs/assets/images/large.png"
       },
+      "id": "wlightboxs",
       "settings": [
         {
           "type": "group",
@@ -7634,7 +11392,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -8268,33 +12026,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "wlightboxs"
+      ]
     },
     {
       "name": {
@@ -8342,6 +12103,7 @@
         "small": "/drivers/wlightboxspro/assets/images/small.png",
         "large": "/drivers/wlightboxspro/assets/images/large.png"
       },
+      "id": "wlightboxspro",
       "settings": [
         {
           "type": "group",
@@ -8375,7 +12137,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -9020,33 +12782,36 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "wlightboxspro"
+      ]
     },
     {
       "name": {
@@ -9137,6 +12902,7 @@
           "template": "add_devices"
         }
       ],
+      "id": "wlightboxv3",
       "settings": [
         {
           "type": "group",
@@ -9181,7 +12947,7 @@
             {
               "id": "last_poll",
               "type": "label",
-              "value": "",
+              "value": "n/a",
               "label": {
                 "en": "Last poll"
               }
@@ -9207,36 +12973,96 @@
               "type": "label",
               "label": {
                 "en": "Product name"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "apiLevel",
               "type": "label",
               "label": {
                 "en": "API Level"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "hv",
               "type": "label",
               "label": {
                 "en": "Hardware version"
-              }
+              },
+              "value": "n/a"
             },
             {
               "id": "fv",
               "type": "label",
               "label": {
                 "en": "Firmware version"
-              }
+              },
+              "value": "n/a"
             }
           ]
         }
-      ],
-      "id": "wlightboxv3"
+      ]
     }
   ],
   "capabilities": {
+    "co2_level": {
+      "type": "enum",
+      "title": {
+        "en": "Ventilation level"
+      },
+      "desc": {
+        "en": "Ventilation efficiency level derived by the sensor from the CO₂ concentration"
+      },
+      "values": [
+        {
+          "id": "excellent",
+          "title": {
+            "en": "Excellent"
+          }
+        },
+        {
+          "id": "good",
+          "title": {
+            "en": "Good"
+          }
+        },
+        {
+          "id": "acceptable",
+          "title": {
+            "en": "Acceptable"
+          }
+        },
+        {
+          "id": "moderate",
+          "title": {
+            "en": "Moderate"
+          }
+        },
+        {
+          "id": "poor",
+          "title": {
+            "en": "Poor"
+          }
+        },
+        {
+          "id": "insufficient",
+          "title": {
+            "en": "Insufficient"
+          }
+        },
+        {
+          "id": "critical",
+          "title": {
+            "en": "Critical"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/co2_level.svg"
+    },
     "effect_selector": {
       "type": "enum",
       "title": {
@@ -9337,6 +13163,23 @@
       "setable": false,
       "uiComponent": "sensor"
     },
+    "measure_apparent_power": {
+      "type": "number",
+      "title": {
+        "en": "Apparent power"
+      },
+      "desc": {
+        "en": "Apparent power"
+      },
+      "units": {
+        "en": "VA"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
     "measure_dew_point": {
       "type": "number",
       "title": {
@@ -9356,6 +13199,22 @@
       "setable": false,
       "uiComponent": "sensor"
     },
+    "measure_fill_level": {
+      "type": "number",
+      "title": {
+        "en": "Fill level"
+      },
+      "units": {
+        "en": "%"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "min": 0,
+      "max": 100
+    },
     "measure_heat_index": {
       "type": "number",
       "title": {
@@ -9374,6 +13233,113 @@
       "getable": true,
       "setable": false,
       "uiComponent": "sensor"
+    },
+    "measure_liquid_height": {
+      "type": "number",
+      "title": {
+        "en": "Liquid height"
+      },
+      "units": {
+        "en": "cm"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "measure_reactive_power": {
+      "type": "number",
+      "title": {
+        "en": "Reactive power"
+      },
+      "desc": {
+        "en": "Reactive power"
+      },
+      "units": {
+        "en": "var"
+      },
+      "decimals": 0,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "measure_volume": {
+      "type": "number",
+      "title": {
+        "en": "Volume"
+      },
+      "units": {
+        "en": "L"
+      },
+      "decimals": 1,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "meter_reactive_energy": {
+      "type": "number",
+      "title": {
+        "en": "Reactive energy"
+      },
+      "desc": {
+        "en": "Cumulative reactive energy"
+      },
+      "units": {
+        "en": "kvarh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true
+    },
+    "open_status": {
+      "type": "enum",
+      "title": {
+        "en": "Open status"
+      },
+      "desc": {
+        "en": "Open/tilted/closed status reported by the sensor"
+      },
+      "values": [
+        {
+          "id": "open",
+          "title": {
+            "en": "Open"
+          }
+        },
+        {
+          "id": "unclosed_or_unlocked",
+          "title": {
+            "en": "Not closed or unlocked"
+          }
+        },
+        {
+          "id": "tilted",
+          "title": {
+            "en": "Tilted"
+          }
+        },
+        {
+          "id": "closed_but_unlocked",
+          "title": {
+            "en": "Closed but unlocked"
+          }
+        },
+        {
+          "id": "closed",
+          "title": {
+            "en": "Closed"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/open_status.svg"
     },
     "target_hightemperature": {
       "type": "number",

@@ -247,5 +247,101 @@
   },
   "3.99.1": {
     "en": "Changelog fix"
+  },
+  "3.99.2": {
+    "en": "wlightBox v3 effect selector bugfix"
+  },
+  "3.99.3": {
+    "en": "tempSensor PRO v2 bugfix"
+  },
+  "3.99.4": {
+    "en": "saunaBox on/off bugfix"
+  },
+  "3.99.5": {
+    "en": "Bugfixes"
+  },
+  "3.99.6": {
+    "en": "Bugfixes"
+  },
+  "3.99.7": {
+    "en": "Bugfixes"
+  },
+  "3.99.8": {
+    "en": "Bugfixes"
+  },
+  "3.99.9": {
+    "en": "Bugfixes"
+  },
+  "3.99.10": {
+    "en": "Bugfixes"
+  },
+  "3.99.11": {
+    "en": "Bugfixes"
+  },
+  "3.99.12": {
+    "en": "proxiBox bugfix"
+  },
+  "3.99.13": {
+    "en": "humiditySensor v2 support added"
+  },
+  "3.100.0": {
+    "en": "switchBox rebuilt + switchBox separated"
+  },
+  "3.101.0": {
+    "en": "luxSensor support added"
+  },
+  "3.101.2": {
+    "en": "Bugfixes"
+  },
+  "4.0.0": {
+    "en": "Optimizations and bugfixes, some rewrites. App should be more stable now."
+  },
+  "4.0.1": {
+    "en": "wLightBox bugfixes"
+  },
+  "4.0.2": {
+    "en": "wlightBox bugfixes"
+  },
+  "4.1.0": {
+    "en": "Added support for: tempSensor DIN, doorBox PRO, gateBox PRO v3, gateBox v2"
+  },
+  "4.1.1": {
+    "en": "Bugfixes"
+  },
+  "4.1.2": {
+    "en": "mDNS bugfixes"
+  },
+  "4.1.3": {
+    "en": "last_poll bugfix"
+  },
+  "4.1.4": {
+    "en": "thermoBox bugfix"
+  },
+  "4.1.6": {
+    "en": "tempsensorac bugfixes"
+  },
+  "4.1.7": {
+    "en": "Fix CPU overload when many devices poll at once"
+  },
+  "4.1.8": {
+    "en": "Bugfixes"
+  },
+  "4.1.9": {
+    "en": "tempsensor* bugfixes"
+  },
+  "4.1.10": {
+    "en": "dacbox flowcards added"
+  },
+  "4.2.0": {
+    "en": "inputSersorD, inputSensorQ, openSensor support added."
+  },
+  "4.3.0": {
+    "en": "co2Sensor, tankSensorPRO and energyMeterDIN support added"
+  },
+  "4.4.0": {
+    "en": "switchBoxD DC DIN support added"
+  },
+  "4.4.1": {
+    "en": "Fork sync with upstream 4.4.0. Preserve airSensor AQI, kick settings and paired devices; migrate missing AQI in place and fix kick request handling."
   }
 }

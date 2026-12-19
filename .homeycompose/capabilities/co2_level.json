@@ -1,0 +1,57 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Ventilation level"
+  },
+  "desc": {
+    "en": "Ventilation efficiency level derived by the sensor from the CO₂ concentration"
+  },
+  "values": [
+    {
+      "id": "excellent",
+      "title": {
+        "en": "Excellent"
+      }
+    },
+    {
+      "id": "good",
+      "title": {
+        "en": "Good"
+      }
+    },
+    {
+      "id": "acceptable",
+      "title": {
+        "en": "Acceptable"
+      }
+    },
+    {
+      "id": "moderate",
+      "title": {
+        "en": "Moderate"
+      }
+    },
+    {
+      "id": "poor",
+      "title": {
+        "en": "Poor"
+      }
+    },
+    {
+      "id": "insufficient",
+      "title": {
+        "en": "Insufficient"
+      }
+    },
+    {
+      "id": "critical",
+      "title": {
+        "en": "Critical"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/co2_level.svg"
+}

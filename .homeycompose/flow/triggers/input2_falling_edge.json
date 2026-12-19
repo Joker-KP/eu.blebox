@@ -1,0 +1,13 @@
+{
+  "id": "input2_falling_edge",
+  "title": {
+    "en": "Falling edge has been detected on input 2"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+    }
+  ]
+}

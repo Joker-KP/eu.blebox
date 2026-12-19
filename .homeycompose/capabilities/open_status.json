@@ -1,0 +1,45 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Open status"
+  },
+  "desc": {
+    "en": "Open/tilted/closed status reported by the sensor"
+  },
+  "values": [
+    {
+      "id": "open",
+      "title": {
+        "en": "Open"
+      }
+    },
+    {
+      "id": "unclosed_or_unlocked",
+      "title": {
+        "en": "Not closed or unlocked"
+      }
+    },
+    {
+      "id": "tilted",
+      "title": {
+        "en": "Tilted"
+      }
+    },
+    {
+      "id": "closed_but_unlocked",
+      "title": {
+        "en": "Closed but unlocked"
+      }
+    },
+    {
+      "id": "closed",
+      "title": {
+        "en": "Closed"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/open_status.svg"
+}

@@ -1,0 +1,112 @@
+{
+  "triggers": [
+    {
+      "id": "measure_fill_level_changed",
+      "title": {
+        "en": "Fill level changed"
+      },
+      "tokens": [
+        {
+          "name": "measure_fill_level",
+          "type": "number",
+          "title": {
+            "en": "Fill level (%)"
+          },
+          "example": 50
+        }
+      ]
+    },
+    {
+      "id": "measure_liquid_height_changed",
+      "title": {
+        "en": "Liquid height changed"
+      },
+      "tokens": [
+        {
+          "name": "measure_liquid_height",
+          "type": "number",
+          "title": {
+            "en": "Liquid height (cm)"
+          },
+          "example": 120
+        }
+      ]
+    },
+    {
+      "id": "measure_volume_changed",
+      "title": {
+        "en": "Volume changed"
+      },
+      "tokens": [
+        {
+          "name": "measure_volume",
+          "type": "number",
+          "title": {
+            "en": "Volume (L)"
+          },
+          "example": 3000
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "measure_fill_level_greater",
+      "title": {
+        "en": "Fill level !{{is|isn't}} greater than"
+      },
+      "titleFormatted": {
+        "en": "Fill level !{{is|isn't}} greater than [[value]] %"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "placeholder": {
+            "en": "%"
+          },
+          "min": 0,
+          "max": 100
+        }
+      ]
+    },
+    {
+      "id": "measure_liquid_height_greater",
+      "title": {
+        "en": "Liquid height !{{is|isn't}} greater than"
+      },
+      "titleFormatted": {
+        "en": "Liquid height !{{is|isn't}} greater than [[value]] cm"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "placeholder": {
+            "en": "cm"
+          },
+          "min": 0
+        }
+      ]
+    },
+    {
+      "id": "measure_volume_greater",
+      "title": {
+        "en": "Volume !{{is|isn't}} greater than"
+      },
+      "titleFormatted": {
+        "en": "Volume !{{is|isn't}} greater than [[value]] L"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "placeholder": {
+            "en": "L"
+          },
+          "min": 0
+        }
+      ]
+    }
+  ]
+}

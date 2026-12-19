@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Apparent power"
+  },
+  "desc": {
+    "en": "Apparent power"
+  },
+  "units": {
+    "en": "VA"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

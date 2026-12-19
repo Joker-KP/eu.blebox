@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reactive energy"
+  },
+  "desc": {
+    "en": "Cumulative reactive energy"
+  },
+  "units": {
+    "en": "kvarh"
+  },
+  "decimals": 2,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

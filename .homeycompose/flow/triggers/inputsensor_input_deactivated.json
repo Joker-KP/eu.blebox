@@ -1,0 +1,36 @@
+{
+  "id": "inputsensor_input_deactivated",
+  "title": {
+    "en": "Input became inactive"
+  },
+  "titleFormatted": {
+    "en": "[[input]] of [[device]] became inactive"
+  },
+  "tokens": [
+    {
+      "name": "input_name",
+      "type": "string",
+      "title": {
+        "en": "Input name"
+      },
+      "example": "Input 1"
+    }
+  ],
+  "args": [
+    {
+      "name": "input",
+      "type": "autocomplete",
+      "title": {
+        "en": "Input"
+      },
+      "placeholder": {
+        "en": "Input"
+      }
+    },
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "capabilities=alarm_generic.input1"
+    }
+  ]
+}

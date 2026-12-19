@@ -1,0 +1,13 @@
+{
+  "id": "input2_rising_edge",
+  "title": {
+    "en": "Rising edge has been detected on input 2"
+  },
+  "args": [
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=switchboxd|switchboxddcdin|switchboxddin|switchboxtpro"
+    }
+  ]
+}

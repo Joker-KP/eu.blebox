@@ -1,0 +1,44 @@
+{
+  "id": "inputsensor_input_changed",
+  "title": {
+    "en": "Input state changed"
+  },
+  "titleFormatted": {
+    "en": "State of [[input]] of [[device]] changed"
+  },
+  "tokens": [
+    {
+      "name": "input_name",
+      "type": "string",
+      "title": {
+        "en": "Input name"
+      },
+      "example": "Input 1"
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "title": {
+        "en": "Active"
+      },
+      "example": true
+    }
+  ],
+  "args": [
+    {
+      "name": "input",
+      "type": "autocomplete",
+      "title": {
+        "en": "Input"
+      },
+      "placeholder": {
+        "en": "Input"
+      }
+    },
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "capabilities=alarm_generic.input1"
+    }
+  ]
+}

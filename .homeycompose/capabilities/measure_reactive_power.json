@@ -1,0 +1,17 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Reactive power"
+  },
+  "desc": {
+    "en": "Reactive power"
+  },
+  "units": {
+    "en": "var"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true
+}

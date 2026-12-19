@@ -1,0 +1,26 @@
+{
+  "id": "inputsensor_input_is_active",
+  "title": {
+    "en": "Input !{{is|isn't}} active"
+  },
+  "titleFormatted": {
+    "en": "[[input]] of [[device]] !{{is|isn't}} active"
+  },
+  "args": [
+    {
+      "name": "input",
+      "type": "autocomplete",
+      "title": {
+        "en": "Input"
+      },
+      "placeholder": {
+        "en": "Input"
+      }
+    },
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "capabilities=alarm_generic.input1"
+    }
+  ]
+}

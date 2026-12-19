@@ -1,0 +1,201 @@
+{
+  "triggers": [
+    {
+      "id": "co2_level_changed",
+      "title": {
+        "en": "Ventilation level changed to"
+      },
+      "titleFormatted": {
+        "en": "Ventilation level changed to [[co2_level]]"
+      },
+      "tokens": [
+        {
+          "name": "co2_level",
+          "type": "string",
+          "title": {
+            "en": "Ventilation level"
+          },
+          "example": {
+            "en": "good"
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "co2_level",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "any",
+              "title": {
+                "en": "any level"
+              }
+            },
+            {
+              "id": "excellent",
+              "title": {
+                "en": "Excellent (< 450 ppm)"
+              }
+            },
+            {
+              "id": "good",
+              "title": {
+                "en": "Good (450–949 ppm)"
+              }
+            },
+            {
+              "id": "acceptable",
+              "title": {
+                "en": "Acceptable (950–1199 ppm)"
+              }
+            },
+            {
+              "id": "moderate",
+              "title": {
+                "en": "Moderate (1200–1749 ppm)"
+              }
+            },
+            {
+              "id": "poor",
+              "title": {
+                "en": "Poor (1750–2499 ppm)"
+              }
+            },
+            {
+              "id": "insufficient",
+              "title": {
+                "en": "Insufficient (2500–4999 ppm)"
+              }
+            },
+            {
+              "id": "critical",
+              "title": {
+                "en": "Critical (≥ 5000 ppm)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "co2_level_is",
+      "title": {
+        "en": "Ventilation level !{{is|isn't}}"
+      },
+      "titleFormatted": {
+        "en": "Ventilation level !{{is|isn't}} [[co2_level]]"
+      },
+      "args": [
+        {
+          "name": "co2_level",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "excellent",
+              "title": {
+                "en": "Excellent (< 450 ppm)"
+              }
+            },
+            {
+              "id": "good",
+              "title": {
+                "en": "Good (450–949 ppm)"
+              }
+            },
+            {
+              "id": "acceptable",
+              "title": {
+                "en": "Acceptable (950–1199 ppm)"
+              }
+            },
+            {
+              "id": "moderate",
+              "title": {
+                "en": "Moderate (1200–1749 ppm)"
+              }
+            },
+            {
+              "id": "poor",
+              "title": {
+                "en": "Poor (1750–2499 ppm)"
+              }
+            },
+            {
+              "id": "insufficient",
+              "title": {
+                "en": "Insufficient (2500–4999 ppm)"
+              }
+            },
+            {
+              "id": "critical",
+              "title": {
+                "en": "Critical (≥ 5000 ppm)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co2_level_at_least",
+      "title": {
+        "en": "Ventilation level !{{is|isn't}} equal to or worse than"
+      },
+      "titleFormatted": {
+        "en": "Ventilation level !{{is|isn't}} equal to or worse than [[co2_level]]"
+      },
+      "args": [
+        {
+          "name": "co2_level",
+          "type": "dropdown",
+          "values": [
+            {
+              "id": "excellent",
+              "title": {
+                "en": "Excellent (< 450 ppm)"
+              }
+            },
+            {
+              "id": "good",
+              "title": {
+                "en": "Good (450–949 ppm)"
+              }
+            },
+            {
+              "id": "acceptable",
+              "title": {
+                "en": "Acceptable (950–1199 ppm)"
+              }
+            },
+            {
+              "id": "moderate",
+              "title": {
+                "en": "Moderate (1200–1749 ppm)"
+              }
+            },
+            {
+              "id": "poor",
+              "title": {
+                "en": "Poor (1750–2499 ppm)"
+              }
+            },
+            {
+              "id": "insufficient",
+              "title": {
+                "en": "Insufficient (2500–4999 ppm)"
+              }
+            },
+            {
+              "id": "critical",
+              "title": {
+                "en": "Critical (≥ 5000 ppm)"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

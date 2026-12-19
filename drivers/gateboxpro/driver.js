@@ -1,16 +1,18 @@
 'use strict';
 
-const BleBoxDriver = require('../../lib/bleboxdriver.js');
+const BleBoxDriver_v2 = require('../../lib/bleboxdriver_v2.js');
 
-class gateBoxProDriver extends BleBoxDriver {
+class gateBoxProDriver extends BleBoxDriver_v2 {
 
-  // Overload onInit - to specify which type and product to search in discovery results.
-  async onInit()
-  {
-    this.bleBoxType = 'gateBox';
-    this.bleBoxProduct = 'gateBoxPro';
-    this.bleBoxPoll = 1000;
-    this.log('gateBoxProDriver has been initialized');
+  onInitAddOn() {
+    this.driverName = 'gateBoxProDriver';
+    this.driverType = 'gateBox';
+    this.driverProduct = ['gateBoxPro', 'gateBox_PRO_v3'];
+    this.drivermDNSSDMethod = true;
+    this.driverIPAddressMethod = true;
+    this.driverActions = false;
+    this.driverPolling = true;
+    this.driverPollingInterval = 1000;
   }
 
 }

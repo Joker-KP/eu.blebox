@@ -1,0 +1,54 @@
+{
+  "name": {
+    "en": "switchBoxD DC DIN"
+  },
+  "class": "socket",
+  "capabilities": [
+    "onoff.relaydcdin1",
+    "onoff.relaydcdin2"
+  ],
+  "capabilitiesOptions": {
+    "onoff.relaydcdin1": {
+      "title": {
+        "en": "Relay 1",
+        "nl": "Relay 1"
+      }
+    },
+    "onoff.relaydcdin2": {
+      "title": {
+        "en": "Relay 2",
+        "nl": "Relay 2"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "pair": [
+    {
+      "id": "add_blebox_device",
+      "navigation": {
+        "next": "list_blebox_devices"
+      }
+    },
+    {
+      "id": "list_blebox_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices",
+        "prev": "add_blebox_device"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "name": {
+    "en": "energyMeter DIN"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "measure_power",
+    "meter_power.imported",
+    "meter_power.exported",
+    "measure_frequency",
+    "measure_reactive_power",
+    "measure_apparent_power",
+    "meter_reactive_energy.imported",
+    "meter_reactive_energy.exported",
+    "measure_power.phase1",
+    "measure_voltage.phase1",
+    "measure_current.phase1",
+    "measure_power.phase2",
+    "measure_voltage.phase2",
+    "measure_current.phase2",
+    "measure_power.phase3",
+    "measure_voltage.phase3",
+    "measure_current.phase3"
+  ],
+  "capabilitiesOptions": {
+    "measure_power": {
+      "title": {
+        "en": "Power"
+      }
+    },
+    "meter_power.imported": {
+      "title": {
+        "en": "Imported energy"
+      }
+    },
+    "meter_power.exported": {
+      "title": {
+        "en": "Exported energy"
+      }
+    },
+    "measure_frequency": {
+      "title": {
+        "en": "Frequency"
+      }
+    },
+    "measure_reactive_power": {
+      "title": {
+        "en": "Reactive power"
+      }
+    },
+    "measure_apparent_power": {
+      "title": {
+        "en": "Apparent power"
+      }
+    },
+    "meter_reactive_energy.imported": {
+      "title": {
+        "en": "Imported reactive energy"
+      }
+    },
+    "meter_reactive_energy.exported": {
+      "title": {
+        "en": "Exported reactive energy"
+      }
+    },
+    "measure_power.phase1": {
+      "title": {
+        "en": "Power L1"
+      }
+    },
+    "measure_voltage.phase1": {
+      "title": {
+        "en": "Voltage L1"
+      }
+    },
+    "measure_current.phase1": {
+      "title": {
+        "en": "Current L1"
+      }
+    },
+    "measure_power.phase2": {
+      "title": {
+        "en": "Power L2"
+      }
+    },
+    "measure_voltage.phase2": {
+      "title": {
+        "en": "Voltage L2"
+      }
+    },
+    "measure_current.phase2": {
+      "title": {
+        "en": "Current L2"
+      }
+    },
+    "measure_power.phase3": {
+      "title": {
+        "en": "Power L3"
+      }
+    },
+    "measure_voltage.phase3": {
+      "title": {
+        "en": "Voltage L3"
+      }
+    },
+    "measure_current.phase3": {
+      "title": {
+        "en": "Current L3"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "lan"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png"
+  },
+  "energy": {
+    "cumulative": true,
+    "cumulativeImportedCapability": "meter_power.imported",
+    "cumulativeExportedCapability": "meter_power.exported"
+  },
+  "pair": [
+    {
+      "id": "add_blebox_device",
+      "navigation": {
+        "next": "list_blebox_devices"
+      }
+    },
+    {
+      "id": "list_blebox_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices",
+        "prev": "add_blebox_device"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "dacboxd_turned_off",
+  "title": {
+    "en": "Channel turned off"
+  },
+  "titleFormatted": {
+    "en": "[[channel]] turned off"
+  },
+  "args": [
+    {
+      "name": "channel",
+      "type": "dropdown",
+      "values": [
+        { "id": "0", "label": { "en": "Channel 1" } },
+        { "id": "1", "label": { "en": "Channel 2" } }
+      ]
+    },
+    {
+      "name": "device",
+      "type": "device",
+      "filter": "driver_id=dacboxd"
+    }
+  ]
+}
