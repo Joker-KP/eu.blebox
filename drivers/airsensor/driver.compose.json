@@ -7,7 +7,8 @@
     "measure_pm25",
     "measure_pm1",
     "measure_pm10",
-    "measure_aqi"
+    "measure_aqi",
+    "status_led"
   ],
   "platforms": [
     "local"

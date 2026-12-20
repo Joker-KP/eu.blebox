@@ -5,7 +5,7 @@
 This repository is a fork of `Piotr-Grochowski/eu.blebox`, a Homey SDK v3 app for
 BleBox devices over local HTTP, mDNS-SD, polling, and action webhooks. It includes
 upstream through `716f400897efbdedcf1fdfe7dd02f1b4bfa1aa04` (4.4.0, 2026-12-11)
-and preserves the fork's airSensor AQI/kick features. The fork version is 4.4.1,
+and preserves the fork's airSensor AQI/kick features. The fork version is 4.4.2,
 with 50 drivers. Runtime code is CommonJS JavaScript.
 
 Keep changes focused. Follow `CONTRIBUTING.md`, preserve local formatting, and
@@ -86,6 +86,13 @@ and zero-delay fallback problems are corrected. Preserve the fixes below when
 syncing future upstream changes.
 
 ## Current airSensor behavior
+
+- `status_led` is a boolean toggle migrated in place before polling. It reads
+  `settings.statusLed.enabled` from `/api/settings/state` and writes only that flag
+  as `0`/`1` through `/api/settings/set`. Reads and writes are serialized; missing
+  write acknowledgements require a settings readback. LED refresh failures retain
+  the previous state and do not interrupt measurements or advance the kick phase.
+  Refresh runs with state measurements, or once at startup if polling is disabled.
 
 - `onBleBoxInit()` adds `measure_aqi` only if missing. It fills only absent/null
   kick settings with `use_kick = true` and `delay_after_kick = 65`, retaining saved

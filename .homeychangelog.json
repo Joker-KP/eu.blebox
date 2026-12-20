@@ -343,5 +343,9 @@
   },
   "4.4.1": {
     "en": "Fork sync with upstream 4.4.0. Preserve airSensor AQI, kick settings and paired devices; migrate missing AQI in place and fix kick request handling."
+  },
+  "4.4.2": {
+    "en": "Added airSensor status LED control with state synchronization and automatic upgrade of existing devices.",
+    "pl": "Dodano sterowanie diodami LED airSensora, synchronizację stanu i automatyczną aktualizację istniejących urządzeń."
   }
 }

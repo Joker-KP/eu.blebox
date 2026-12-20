@@ -9,6 +9,8 @@ const vm = require('node:vm');
 
 const root = path.resolve(__dirname, '..');
 const pmCapabilities = ['measure_pm25', 'measure_pm1', 'measure_pm10'];
+const airCapabilities = [...pmCapabilities, 'measure_aqi', 'status_led'];
+const ledSettings = (enabled) => ({ settings: { statusLed: { enabled } } });
 const normalState = () => ({
   air: {
     airQualityLevel: 3,
@@ -36,7 +38,7 @@ function load(file, dependencies, globals = {}) {
 }
 
 function harness({
-  settings = {}, capabilities = [...pmCapabilities, 'measure_aqi'], id = 'bbx-existing', baseOnly = false,
+  settings = {}, capabilities = airCapabilities, id = 'bbx-existing', baseOnly = false,
 } = {}) {
   const events = [];
   const timers = [];
@@ -76,6 +78,7 @@ function harness({
       this.additions = [];
       this.available = true;
       this.errors = [];
+      this.capabilityListeners = {};
       this.homey = { clock: { getTimezone: () => 'Europe/Warsaw' } };
     }
 
@@ -93,6 +96,10 @@ function harness({
 
     hasCapability(key) {
       return this.capabilities.has(key);
+    }
+
+    registerCapabilityListener(key, listener) {
+      this.capabilityListeners[key] = listener;
     }
 
     getAvailable() {
@@ -151,6 +158,24 @@ function harness({
       events.push('kick');
       if (behavior.kickWait) await behavior.kickWait;
       if (behavior.kickError) throw new Error('Kick request failed');
+    }
+
+    async airSensorGetSettings(address) {
+      assert.equal(address, settings.address || '192.0.2.1');
+      events.push('led:read');
+      const state = behavior.settingsState === undefined ? ledSettings(behavior.ledEnabled ?? 1) : behavior.settingsState;
+      if (behavior.settingsWait) await behavior.settingsWait;
+      if (behavior.settingsError) throw new Error('Settings request failed');
+      return state;
+    }
+
+    async airSensorSetStatusLed(address, enabled) {
+      assert.equal(address, settings.address || '192.0.2.1');
+      events.push(`led:write:${enabled}`);
+      if (behavior.ledWriteWait) await behavior.ledWriteWait;
+      if (behavior.ledWriteError) throw new Error('Settings write failed');
+      behavior.ledEnabled = enabled ? 1 : 0;
+      return behavior.ledWriteState === undefined ? ledSettings(behavior.ledEnabled) : behavior.ledWriteState;
     }
 
   }
@@ -219,13 +244,13 @@ for (const id of ['existing-discovery-id', 'bbx-existing-manual-id']) {
     await h.start();
     assert.equal(h.device.getData(), identity);
     assert.equal(identity.id, id);
-    assert.deepEqual(h.device.additions, ['measure_aqi']);
+    assert.deepEqual(h.device.additions, ['measure_aqi', 'status_led']);
     assert.equal(h.device.settings.address, '192.0.2.1');
     assert.equal(h.device.settings.poll_interval, 180000);
     assert.equal(h.device.settings.polling_enabled, 'No');
     assert.equal(h.device.settings.use_kick, true);
     assert.equal(h.device.settings.delay_after_kick, 65);
-    assert.deepEqual([...h.device.capabilities], [...pmCapabilities, 'measure_aqi']);
+    assert.deepEqual([...h.device.capabilities], airCapabilities);
   });
 }
 
@@ -245,7 +270,7 @@ test('awaits migration before the first measurement and keeps the default cadenc
   assert(h.events.indexOf('addCapability') < h.events.indexOf('read'));
   assert.deepEqual(h.measurements(), ['read']);
   assert.deepEqual(h.device.values, {
-    measure_pm25: 25, measure_pm1: 10, measure_pm10: 35, measure_aqi: 3,
+    measure_pm25: 25, measure_pm1: 10, measure_pm10: 35, measure_aqi: 3, status_led: true,
   });
   assert.equal(h.timers[0].delay, 60000);
   assert.equal(h.pollWrites().length, 1);
@@ -374,7 +399,7 @@ test('missing or nonnumeric readings preserve previous values while zero is acce
   h.behavior.state = { air: { airQualityLevel: null, sensors: [null, { type: 'pm2.5', value: 0 }, { type: 'pm1', value: NaN }, { type: 'unknown', value: 30 }] } };
   await h.start();
   assert.deepEqual(h.device.values, {
-    measure_pm10: 50, measure_pm1: 20, measure_aqi: 2, measure_pm25: 0,
+    measure_pm10: 50, measure_pm1: 20, measure_aqi: 2, measure_pm25: 0, status_led: true,
   });
 });
 
@@ -535,6 +560,175 @@ for (const method of [1, 2]) {
   });
 }
 
+test('existing fork device gains LED control without replacing capabilities or settings', async () => {
+  const h = harness({ capabilities: [...pmCapabilities, 'measure_aqi'], settings: { polling_enabled: 'No' } });
+  const originalSettings = { ...h.device.settings };
+  await h.start();
+  await h.start();
+  assert.deepEqual(h.device.additions, ['status_led']);
+  assert.deepEqual(h.device.settings, originalSettings);
+  assert.equal(h.device.values.status_led, true);
+  await h.device.capabilityListeners.status_led(false);
+  assert.equal(h.device.values.status_led, false);
+  assert.deepEqual(h.measurements(), []);
+});
+
+for (const enabled of [0, 1, false, true]) {
+  test(`reads LED state ${enabled} without writing device settings`, async (t) => {
+    const h = harness();
+    t.after(() => h.stop());
+    h.behavior.settingsState = ledSettings(enabled);
+    await h.start();
+    assert.equal(h.device.values.status_led, enabled === 1 || enabled === true);
+    assert.equal(h.events.some((event) => event.startsWith('led:write:')), false);
+  });
+}
+
+test('external LED changes synchronize on measurements without changing kick timing', async (t) => {
+  const h = harness();
+  t.after(() => h.stop());
+  await h.start();
+  h.behavior.ledEnabled = 0;
+  await h.advance();
+  assert.equal(h.device.values.status_led, true);
+  assert.equal(h.events.filter((event) => event === 'led:read').length, 1);
+  await h.advance();
+  assert.equal(h.device.values.status_led, false);
+  assert.deepEqual(h.measurements(), ['read', 'kick', 'read']);
+});
+
+test('unsupported or failing settings reads preserve LED state and air measurements', async (t) => {
+  const h = harness({ settings: { use_kick: false } });
+  t.after(() => h.stop());
+  await h.start();
+  for (const state of [null, {}, ledSettings('0'), ledSettings(2)]) {
+    h.behavior.settingsState = state;
+    await h.advance();
+    assert.equal(h.device.values.status_led, true);
+    assert.equal(h.device.getAvailable(), true);
+  }
+  h.behavior.settingsError = true;
+  await h.advance();
+  assert.equal(h.device.values.measure_aqi, 3);
+  assert.equal(h.device.values.status_led, true);
+  assert.equal(h.device.getAvailable(), true);
+  assert.equal(h.pollWrites().length, 6);
+  h.behavior.settingsError = false;
+  delete h.behavior.settingsState;
+  h.behavior.ledEnabled = 0;
+  await h.advance();
+  assert.equal(h.device.values.status_led, false);
+});
+
+test('LED commands await confirmation and failures retain the previous state', async () => {
+  const h = harness({ settings: { polling_enabled: 'No' } });
+  await h.start();
+  let complete;
+  h.behavior.ledWriteWait = new Promise((resolve) => {
+    complete = resolve;
+  });
+  let settled = false;
+  const command = h.device.capabilityListeners.status_led(false).then(() => {
+    settled = true;
+  });
+  await flush();
+  assert.equal(settled, false);
+  assert.equal(h.device.values.status_led, true);
+  complete();
+  await command;
+  assert.equal(h.device.values.status_led, false);
+  h.behavior.ledWriteError = true;
+  await assert.rejects(h.device.capabilityListeners.status_led(true), /Settings write failed/);
+  assert.equal(h.device.values.status_led, false);
+  h.behavior.ledWriteError = false;
+  await h.device.capabilityListeners.status_led(true);
+  assert.equal(h.device.values.status_led, true);
+  assert.deepEqual(h.measurements(), []);
+});
+
+test('LED writes read back an empty response and reject unconfirmed changes', async () => {
+  const h = harness({ settings: { polling_enabled: 'No' } });
+  await h.start();
+  h.behavior.ledWriteState = {};
+  await h.device.capabilityListeners.status_led(false);
+  assert.equal(h.device.values.status_led, false);
+  assert.deepEqual(h.events.slice(-2), ['led:write:false', 'led:read']);
+  h.behavior.settingsState = ledSettings('1');
+  await assert.rejects(h.device.capabilityListeners.status_led(true), /valid status LED state/);
+  assert.equal(h.device.values.status_led, false);
+  h.behavior.ledWriteState = ledSettings(0);
+  await assert.rejects(h.device.capabilityListeners.status_led(true), /did not apply/);
+  assert.equal(h.device.values.status_led, false);
+});
+
+test('pending LED reads cannot overwrite a newer command and writes remain ordered', async () => {
+  const h = harness({ settings: { polling_enabled: 'No' } });
+  await h.start();
+  let complete;
+  h.behavior.settingsWait = new Promise((resolve) => {
+    complete = resolve;
+  });
+  const refresh = h.device.syncStatusLed();
+  await flush();
+  const off = h.device.capabilityListeners.status_led(false);
+  const on = h.device.capabilityListeners.status_led(true);
+  await flush();
+  assert.equal(h.events.some((event) => event.startsWith('led:write:')), false);
+  complete();
+  await Promise.all([refresh, off, on]);
+  assert.equal(h.device.values.status_led, true);
+  assert.deepEqual(h.events.slice(-3), ['led:read', 'led:write:false', 'led:write:true']);
+});
+
+test('deletion prevents queued LED commands', async () => {
+  const h = harness({ settings: { polling_enabled: 'No' } });
+  await h.start();
+  let complete;
+  h.behavior.settingsWait = new Promise((resolve) => {
+    complete = resolve;
+  });
+  const refresh = h.device.syncStatusLed();
+  await flush();
+  const command = h.device.capabilityListeners.status_led(false);
+  await h.device.onDeleted();
+  complete();
+  await refresh;
+  await assert.rejects(command, /deleted/);
+  assert.equal(h.events.some((event) => event.startsWith('led:write:')), false);
+});
+
+test('LED API reads settings and posts only the selected LED flag', async () => {
+  const calls = [];
+  let fail = false;
+  const API = load('lib/bleboxapi.js', {
+    './util.js': {
+      async sendGetCommand(endpoint, address) {
+        calls.push({ endpoint, address });
+        if (fail) throw new Error('Settings read timeout');
+        return ledSettings(1);
+      },
+      async sendPostCommand(endpoint, address, body) {
+        calls.push({ endpoint, address, body: JSON.parse(JSON.stringify(body)) });
+        if (fail) throw new Error('Settings write timeout');
+        return ledSettings(body.settings.statusLed.enabled);
+      },
+    },
+  });
+  const api = new API();
+  assert.equal((await api.airSensorGetSettings('192.0.2.1')).settings.statusLed.enabled, 1);
+  for (const enabled of [true, false]) {
+    assert.equal((await api.airSensorSetStatusLed('192.0.2.1', enabled)).settings.statusLed.enabled, enabled ? 1 : 0);
+  }
+  assert.deepEqual(calls, [
+    { endpoint: '/api/settings/state', address: '192.0.2.1' },
+    { endpoint: '/api/settings/set', address: '192.0.2.1', body: ledSettings(1) },
+    { endpoint: '/api/settings/set', address: '192.0.2.1', body: ledSettings(0) },
+  ]);
+  fail = true;
+  await assert.rejects(api.airSensorGetSettings('192.0.2.1'), /Settings read timeout/);
+  await assert.rejects(api.airSensorSetStatusLed('192.0.2.1', true), /Settings write timeout/);
+});
+
 test('generated manifest retains fork IDs, features and matching package versions', () => {
   const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
   const app = read('app.json');
@@ -542,7 +736,11 @@ test('generated manifest retains fork IDs, features and matching package version
   const flatten = (items) => (items || []).flatMap((item) => (item.children ? flatten(item.children) : [item]));
   assert.equal(app.id, 'eu.blebox');
   assert.equal(air.class, 'sensor');
-  assert.deepEqual(air.capabilities, [...pmCapabilities, 'measure_aqi']);
+  assert.deepEqual(air.capabilities, airCapabilities);
+  assert.equal(app.capabilities.status_led.type, 'boolean');
+  assert.equal(app.capabilities.status_led.getable, true);
+  assert.equal(app.capabilities.status_led.setable, true);
+  assert.equal(app.capabilities.status_led.uiComponent, 'toggle');
   const settings = flatten(air.settings);
   assert.equal(settings.find((setting) => setting.id === 'use_kick').value, true);
   assert.equal(settings.find((setting) => setting.id === 'delay_after_kick').value, 65);

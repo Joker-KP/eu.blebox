@@ -1,6 +1,6 @@
 {
   "id": "eu.blebox",
-  "version": "4.4.1",
+  "version": "4.4.2",
   "compatibility": ">=12.2.0",
   "sdk": 3,
   "platforms": [

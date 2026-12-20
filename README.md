@@ -50,6 +50,13 @@ your home and outside.
 
 # Changelog
 
+v.4.4.2 (fork)
+- Added a Status LEDs toggle to the airSensor device view, showing the actual LED
+  state and allowing it to be switched on or off. Existing devices gain the control
+  automatically, without deletion or pairing.
+- LED state is refreshed with air measurements (or once at startup if polling is
+  disabled). LED settings errors do not interrupt PM/AQI measurements or kick.
+
 v.4.4.1 (fork)
 - Synced with upstream 4.4.0, retaining airSensor AQI and kick measurements.
 - Existing airSensor devices upgrade in place; no deletion or pairing is required.

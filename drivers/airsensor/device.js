@@ -6,16 +6,24 @@ class airSensorDevice extends BleBoxDevice {
 
   async onBleBoxInit() {
     this._airSensorPollPhase = 'read';
+    this._airSensorDeleted = false;
 
     // Upgrade the existing paired device without replacing its capabilities or identity.
     if (!this.hasCapability('measure_aqi')) {
       await this.addCapability('measure_aqi');
     }
+    if (!this.hasCapability('status_led')) {
+      await this.addCapability('status_led');
+    }
+    this.registerCapabilityListener('status_led', (value) => this.syncStatusLed(value));
 
     const defaults = {};
     if (this.getSetting('use_kick') == null) defaults.use_kick = true;
     if (this.getSetting('delay_after_kick') == null) defaults.delay_after_kick = 65;
     if (Object.keys(defaults).length > 0) await this.setSettings(defaults);
+    if (this.getSetting('polling_enabled') !== 'Yes') {
+      await this.syncStatusLed().catch((error) => this.log('Status LED refresh failed:', error));
+    }
   }
 
   async onSettings({ changedKeys }) {
@@ -46,6 +54,40 @@ class airSensorDevice extends BleBoxDevice {
     if (Number.isFinite(result.air.airQualityLevel)) {
       await this.setCapabilityValue('measure_aqi', result.air.airQualityLevel);
     }
+    await this.syncStatusLed().catch((error) => this.log('Status LED refresh failed:', error));
+  }
+
+  async syncStatusLed(value) {
+    // Serialize reads and writes so an older poll cannot overwrite a user's command.
+    const update = async () => {
+      if (this._airSensorDeleted) throw new Error('Device has been deleted');
+      const address = this.getSetting('address');
+      const writing = typeof value === 'boolean';
+      let result = writing
+        ? await this.bbApi.airSensorSetStatusLed(address, value)
+        : await this.bbApi.airSensorGetSettings(address);
+      const getEnabled = (response) => response && response.settings
+        && response.settings.statusLed && response.settings.statusLed.enabled;
+      let enabled = getEnabled(result);
+      const valid = (state) => state === 0 || state === 1 || typeof state === 'boolean';
+      if (writing && !valid(enabled)) {
+        if (this._airSensorDeleted) throw new Error('Device has been deleted');
+        result = await this.bbApi.airSensorGetSettings(address);
+        enabled = getEnabled(result);
+      }
+      if (!valid(enabled)) throw new Error('Device did not return a valid status LED state');
+      const actual = enabled === 1 || enabled === true;
+      await this.setCapabilityValue('status_led', actual);
+      if (writing && actual !== value) throw new Error('Device did not apply the status LED setting');
+    };
+    const request = (this._statusLedSync || Promise.resolve()).catch(() => {}).then(update);
+    this._statusLedSync = request;
+    return request;
+  }
+
+  async onDeleted() {
+    this._airSensorDeleted = true;
+    await super.onDeleted();
   }
 
   async kickAction() {
